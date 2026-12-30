@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { COMPANY_INFO } from "@/data/corporate";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://mayorasolution.com/sitemap.xml",
+    sitemap: `${COMPANY_INFO.domain}/sitemap.xml`,
   };
 }

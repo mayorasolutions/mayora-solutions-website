@@ -19,7 +19,7 @@ export const COMPANY_INFO = {
   email:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact.mayorasolutions@gmail.com",
   web3FormsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
-  domain: "https://mayorasolution.com",
+  domain: "https://mayorasolutions.vercel.app",
   foundedYear: "2026",
   positioning:
     "An engineering-first freelance software studio turning business ideas into modular, fast, and maintainable digital products.",
