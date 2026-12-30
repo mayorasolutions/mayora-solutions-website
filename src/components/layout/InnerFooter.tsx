@@ -26,7 +26,13 @@ export function InnerFooter() {
           <p className="mt-2.5 text-[13px] font-bold text-[#0A0A0A]">
             {COMPANY_INFO.quote}
           </p>
-          <p className="mt-1 text-[13px] font-medium text-[#66666B]">
+          <a
+            href={`mailto:${COMPANY_INFO.email}`}
+            className="mt-1.5 block break-all text-[13px] font-semibold text-[#66666B] hover:text-[#0A0A0A]"
+          >
+            {COMPANY_INFO.email}
+          </a>
+          <p className="mt-1.5 text-[13px] font-medium text-[#66666B]">
             Modular Websites, Android Apps, Hosting & Technical SEO.
           </p>
         </div>
@@ -52,8 +58,18 @@ export function InnerFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/#services" className="hover:text-[#0A0A0A]">
-                Hosting, SEO & Support
+              <Link href="/services/hosting" className="hover:text-[#0A0A0A]">
+                Hosting & Deployment
+              </Link>
+            </li>
+            <li>
+              <Link href="/services/seo" className="hover:text-[#0A0A0A]">
+                SEO Optimization
+              </Link>
+            </li>
+            <li>
+              <Link href="/services/maintenance" className="hover:text-[#0A0A0A]">
+                Support & UI Refresh
               </Link>
             </li>
           </ul>
@@ -70,22 +86,14 @@ export function InnerFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-[#0A0A0A]">
-                About Mayora
+              <Link href="/#our-works" className="hover:text-[#0A0A0A]">
+                Our Works
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-[#0A0A0A]">
-                Start a Project
+              <Link href="/#contact" className="hover:text-[#0A0A0A]">
+                Contact
               </Link>
-            </li>
-            <li>
-              <a
-                href={`mailto:${COMPANY_INFO.email}`}
-                className="hover:text-[#0A0A0A]"
-              >
-                {COMPANY_INFO.email}
-              </a>
             </li>
           </ul>
         </div>

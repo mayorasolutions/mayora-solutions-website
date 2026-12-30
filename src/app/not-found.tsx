@@ -43,7 +43,7 @@ export default function NotFound() {
             Back to Home
           </Link>
           <Link
-            href="/contact"
+            href="/#contact"
             className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#F5F5F7] px-6 py-3 text-[14.5px] font-bold text-[#0A0A0A] transition-colors duration-150 hover:bg-[#ECECF0]"
           >
             Start a Project

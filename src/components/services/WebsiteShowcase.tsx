@@ -78,7 +78,7 @@ export function WebsiteShowcase({ service }: WebsiteShowcaseProps) {
           </span>
 
           <Link
-            href="/contact?service=website"
+            href="/?service=website#contact"
             className="inline-flex items-center gap-1 rounded-full bg-[#0A0A0A] px-3.5 py-1.5 text-[12.5px] font-bold text-white transition-colors hover:bg-[#1D1D1F]"
           >
             <span className="hidden sm:inline">Build Yours</span>

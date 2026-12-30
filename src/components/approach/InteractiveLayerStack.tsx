@@ -107,7 +107,7 @@ function LayerVisualSketch({ visualType }: { visualType: LayerVisualType }) {
         <div className="flex items-center justify-between gap-2 rounded-xl border border-black/[0.08] bg-[#F5F5F7] px-3 py-2 text-[10.5px] font-bold text-[#0A0A0A]">
           <span className="inline-flex items-center gap-1.5">
             <FolderOpen className="h-3.5 w-3.5 text-[#0A0A0A]" />
-            /services • /about • /contact
+            #services • #why-us • #contact
           </span>
           <span className="text-[#0A0A0A]">100% Yours</span>
         </div>

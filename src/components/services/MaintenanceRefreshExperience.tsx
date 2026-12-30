@@ -116,7 +116,7 @@ export function MaintenanceRefreshExperience({
           </div>
 
           <Link
-            href="/contact?service=maintenance"
+            href="/?service=maintenance#contact"
             className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4.5 py-2 text-[12.5px] font-bold text-white hover:bg-[#1D1D1F] sm:px-5 sm:text-[13px]"
           >
             Refresh Your Site

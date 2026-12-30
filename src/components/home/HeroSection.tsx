@@ -54,7 +54,7 @@ export function HeroSection() {
 
         <div className="mt-7 flex items-center justify-center">
           <Link
-            href="/contact"
+            href="/#contact"
             className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-7 py-3.5 text-[15px] font-bold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#1D1D1F] active:scale-[0.98]"
           >
             Start a Project

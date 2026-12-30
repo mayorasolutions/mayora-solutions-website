@@ -63,7 +63,7 @@ export function HostingConsoleExperience({
           </div>
 
           <Link
-            href="/contact?service=hosting"
+            href="/?service=hosting#contact"
             className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-[13px] font-extrabold text-[#0A0A0A] hover:bg-white/90"
           >
             Get Hosting

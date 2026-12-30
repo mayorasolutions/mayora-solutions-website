@@ -29,8 +29,14 @@ export function InquiryForm() {
     ? initialParam
     : "website";
 
-  const [selectedService, setSelectedService] =
-    useState<ServiceSlug>(initialService);
+  const [serviceOverride, setServiceOverride] = useState<{
+    param: string | null;
+    slug: ServiceSlug;
+  } | null>(null);
+  const selectedService: ServiceSlug =
+    serviceOverride && serviceOverride.param === initialParam
+      ? serviceOverride.slug
+      : initialService;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -199,7 +205,12 @@ Email: ${email}`;
           <select
             id="inquiry-service"
             value={selectedService}
-            onChange={(e) => setSelectedService(e.target.value as ServiceSlug)}
+            onChange={(e) =>
+              setServiceOverride({
+                param: initialParam,
+                slug: e.target.value as ServiceSlug,
+              })
+            }
             className="mt-1.5 w-full rounded-2xl border border-black/[0.08] bg-white px-4 py-3 text-[15px] font-semibold text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/15"
           >
             {SERVICES.map((service) => (
@@ -255,13 +266,9 @@ Email: ${email}`;
       )}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <a
-          href={`mailto:${COMPANY_INFO.email}`}
-          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#66666B] hover:text-[#0A0A0A]"
-        >
-          <Mail className="h-3.5 w-3.5 text-[#0A0A0A]" />
-          <span>{COMPANY_INFO.email}</span>
-        </a>
+        <p className="text-[13.5px] font-semibold text-[#66666B]">
+          We&apos;ll reach out shortly.
+        </p>
 
         <button
           type="submit"

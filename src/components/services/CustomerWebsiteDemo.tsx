@@ -563,7 +563,7 @@ export function CustomerWebsiteDemo({
             </div>
 
             <Link
-              href="/contact?service=website"
+              href="/?service=website#contact"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#111827] px-6 py-3 text-[13.5px] font-bold text-white shadow-sm transition-transform hover:scale-[1.02] sm:px-7 sm:py-3.5 sm:text-[14.5px]"
             >
               Build Your Website
@@ -646,7 +646,7 @@ export function CustomerWebsiteDemo({
             <Link href="/#why-us" className="hover:text-[#111827]">
               Why Choose Us
             </Link>
-            <Link href="/contact?service=website" className="font-bold text-[#FF4D2D]">
+            <Link href="/?service=website#contact" className="font-bold text-[#FF4D2D]">
               Launch Your Website
             </Link>
           </div>

@@ -93,7 +93,7 @@ export default async function ApproachDetailPage({
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               <Link
-                href="/contact"
+                href="/#contact"
                 className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-3 text-[14px] font-bold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#1D1D1F]"
               >
                 Start a Project

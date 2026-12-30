@@ -95,7 +95,7 @@ export default function AboutPage() {
               </p>
             </div>
             <Link
-              href="/contact"
+              href="/#contact"
               className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-[14.5px] font-bold text-[#0A0A0A] transition-transform duration-150 hover:scale-[1.02]"
             >
               Start a Project

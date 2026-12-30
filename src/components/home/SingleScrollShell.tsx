@@ -82,15 +82,26 @@ export function SingleScrollShell({ children }: { children: ReactNode }) {
         handleScroll();
         return;
       }
-      const targetIdx = SECTION_META.findIndex((item) => item.id === rawHash);
       const targetEl = document.getElementById(rawHash);
-      if (targetIdx === -1 || !targetEl) {
+      if (!targetEl) {
         handleScroll();
         return;
       }
-      requestAnimationFrame(() => {
-        scrollToSection(targetIdx, true);
+      const sectionIdx = SECTION_META.findIndex((item) => item.id === rawHash);
+      const resolvedIdx =
+        sectionIdx !== -1 ? sectionIdx : rawHash === "our-works" ? 2 : 0;
+
+      if (sectionIdx !== -1) {
+        scrollToSection(sectionIdx, true);
+        return;
+      }
+      const navHeight = getNavbarHeight();
+      const docTop = targetEl.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: Math.max(0, Math.round(docTop - navHeight - 8)),
+        behavior: "auto",
       });
+      setActiveIndex(resolvedIdx);
     };
 
     syncToHash();

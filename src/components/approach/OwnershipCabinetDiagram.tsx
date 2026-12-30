@@ -11,7 +11,7 @@ const CABINET_ITEMS = [
     owner: "100% Client Owned",
   },
   {
-    folder: "/contact",
+    folder: "/#contact",
     title: "Direct Email Flow",
     inside: "Clean form validation + direct email delivery.",
     owner: "100% Client Owned",

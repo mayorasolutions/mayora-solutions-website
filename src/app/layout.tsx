@@ -18,6 +18,11 @@ export const metadata: Metadata = {
     default: "Mayora Solutions — vision to VALUE",
     template: "%s | Mayora Solutions",
   },
+  icons: {
+    icon: [{ url: "/images/mayora-mark.png", type: "image/png" }],
+    shortcut: "/images/mayora-mark.png",
+    apple: "/images/mayora-mark.png",
+  },
   description:
     "Mayora Solutions builds modular websites, Android applications, managed cloud hosting, and technical SEO optimization. vision to VALUE.",
   keywords: [

@@ -67,7 +67,10 @@ export function WhyChooseUsSection() {
         </div>
 
         {/* Division 2: Our Works (3 Empty Upcoming Cards) */}
-        <div className="border-t border-black/[0.08] pt-5">
+        <div
+          id="our-works"
+          className="scroll-mt-16 border-t border-black/[0.08] pt-5"
+        >
           <div className="flex items-center justify-between">
             <p className="inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#0A0A0A]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0A]" />

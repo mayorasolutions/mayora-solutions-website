@@ -103,7 +103,7 @@ export function SeoWorkbenchExperience({
           </div>
 
           <Link
-            href="/contact?service=seo"
+            href="/?service=seo#contact"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-5 py-2 text-[13px] font-bold text-white hover:bg-[#1D1D1F]"
           >
             Get SEO
