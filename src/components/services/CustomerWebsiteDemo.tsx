@@ -190,21 +190,21 @@ export function CustomerWebsiteDemo({
       className="min-h-screen w-full bg-white pt-14 text-[#111827]"
       style={{ fontFamily: "var(--font-customer-sans), sans-serif" }}
     >
-      {/* Top Promo Ribbon */}
-      <div className="bg-gradient-to-r from-[#FF4D2D] via-[#E11D48] to-[#2563EB] px-4 py-2 text-center text-[12px] font-bold tracking-wide text-white">
+      {/* Top Promo Ribbon (desktop/tablet only for compact mobile view) */}
+      <div className="hidden bg-gradient-to-r from-[#FF4D2D] via-[#E11D48] to-[#2563EB] px-4 py-2 text-center text-[12px] font-bold tracking-wide text-white sm:block">
         {CUSTOMER_CONTENT.promoRibbon}
       </div>
 
-      {/* Standalone Consumer Storefront Navbar */}
+      {/* Standalone Storefront Navbar */}
       <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
-          <div className="flex items-center gap-6">
-            <span className="text-[22px] font-extrabold tracking-tight text-[#111827]">
+        <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-2 sm:min-h-16 sm:px-8 sm:py-3">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-6">
+            <span className="text-[20px] font-extrabold tracking-tight text-[#111827] sm:text-[22px]">
               {CUSTOMER_CONTENT.brand}
               <span className="text-[#FF4D2D]">.</span>
             </span>
 
-            <nav className="flex flex-wrap items-center gap-1.5">
+            <nav className="hidden flex-wrap items-center gap-1.5 sm:flex">
               {CUSTOMER_CONTENT.categories.map((cat) => {
                 const active = category === cat;
                 return (
@@ -229,7 +229,7 @@ export function CustomerWebsiteDemo({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1F2] px-3.5 py-1.5 text-[12.5px] font-bold text-[#E11D48]">
+            <span className="hidden items-center gap-1.5 rounded-full bg-[#FFF1F2] px-3.5 py-1.5 text-[12.5px] font-bold text-[#E11D48] sm:inline-flex">
               <Heart className="h-3.5 w-3.5 fill-current" />
               {wishlist.length}
             </span>
@@ -253,34 +253,34 @@ export function CustomerWebsiteDemo({
       </header>
 
       {/* Full-Width Vibrant Storefront Hero */}
-      <section className="bg-gradient-to-br from-[#FFF1EE] via-[#EFF6FF] to-[#ECFDF5] py-12 sm:py-16">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-center">
+      <section className="bg-gradient-to-br from-[#FFF1EE] via-[#EFF6FF] to-[#ECFDF5] py-5 sm:py-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 sm:gap-8 sm:px-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-[12px] font-extrabold text-[#FF4D2D] shadow-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11.5px] font-extrabold text-[#FF4D2D] shadow-xs sm:px-3.5 sm:text-[12px]">
               <Sparkles className="h-3.5 w-3.5" />
-              Colorful Consumer Drop
+              Interactive Storefront
             </span>
-            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#111827] sm:text-5xl">
+            <h1 className="mt-3 text-2xl font-extrabold leading-[1.1] tracking-tight text-[#111827] sm:mt-4 sm:text-5xl">
               {CUSTOMER_CONTENT.heroHeadline}
             </h1>
-            <p className="mt-3 text-[16.5px] font-medium leading-relaxed text-[#4B5563]">
+            <p className="mt-3 hidden text-[16.5px] font-medium leading-relaxed text-[#4B5563] sm:block">
               {CUSTOMER_CONTENT.heroSubhead}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="mt-4 flex flex-wrap items-center gap-4 sm:mt-6">
               <a
                 href="#catalog"
-                className="rounded-full bg-[#111827] px-7 py-3.5 text-[14px] font-bold text-white transition-transform hover:scale-[1.03]"
+                className="rounded-full bg-[#111827] px-5 py-2.5 text-[13px] font-bold text-white transition-transform hover:scale-[1.03] sm:px-7 sm:py-3.5 sm:text-[14px]"
               >
                 Shop All Gear
               </a>
-              <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#FF4D2D]">
+              <span className="hidden items-center gap-1.5 text-[13px] font-bold text-[#FF4D2D] sm:inline-flex">
                 <MousePointerClick className="h-4 w-4" />
                 Pick a color swatch or click Add to Bag below
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:min-w-[300px]">
+          <div className="hidden grid-cols-2 gap-3 sm:grid sm:min-w-[300px]">
             <div className="flex flex-col items-center rounded-[22px] bg-white/90 p-4 shadow-xs">
               <ProductIllustration kind="earbuds" color="#FF4D2D" />
               <span className="mt-1 text-[12px] font-extrabold text-[#111827]">
@@ -298,7 +298,7 @@ export function CustomerWebsiteDemo({
       </section>
 
       {/* Main Catalog & Bag Workspace */}
-      <section id="catalog" className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+      <section id="catalog" className="mx-auto max-w-7xl px-5 py-6 sm:px-8 sm:py-10">
         {bagOpen && (
           <div className="mb-6 rounded-2xl border border-[#FF4D2D]/25 bg-[#FFF9F7] p-5">
             <div className="flex items-center justify-between">
@@ -397,14 +397,19 @@ export function CustomerWebsiteDemo({
             const isWishlisted = wishlist.includes(product.id);
             const isAdded = addedProductId === product.id;
 
+            const mobileVisibilityClass =
+              category === "All" && productIdx >= 2
+                ? "hidden sm:flex"
+                : "flex";
+
             return (
               <div
                 key={product.id}
-                className="flex flex-col justify-between rounded-[24px] border border-black/[0.06] bg-white p-4.5 shadow-xs transition-shadow hover:shadow-md"
+                className={`${mobileVisibilityClass} flex-col justify-between rounded-[22px] border border-black/[0.06] bg-white p-3.5 shadow-xs transition-shadow hover:shadow-md sm:rounded-[24px] sm:p-4.5`}
               >
                 <div>
                   <div
-                    className="relative flex h-40 items-center justify-center rounded-[18px] transition-colors duration-200"
+                    className="relative flex h-28 items-center justify-center rounded-[16px] transition-colors duration-200 sm:h-40 sm:rounded-[18px]"
                     style={{ backgroundColor: activeSwatch.surfaceTint }}
                   >
                     <span
@@ -503,8 +508,8 @@ export function CustomerWebsiteDemo({
           })}
         </div>
 
-        {/* Consumer Trust Strip */}
-        <div className="mt-10 grid grid-cols-1 gap-4 rounded-[24px] bg-[#F9FAFB] p-6 sm:grid-cols-3">
+        {/* Website Trust Strip (desktop/tablet) */}
+        <div className="mt-10 hidden grid-cols-1 gap-4 rounded-[24px] bg-[#F9FAFB] p-6 sm:grid sm:grid-cols-3">
           <div className="flex items-center gap-3">
             <Truck className="h-5 w-5 text-[#FF4D2D]" />
             <div>
@@ -512,7 +517,7 @@ export function CustomerWebsiteDemo({
                 Same-Day Dispatch
               </p>
               <p className="text-[12.5px] text-[#6B7280]">
-                Fast consumer fulfillment cues
+                Fast order fulfillment cues
               </p>
             </div>
           </div>
@@ -541,32 +546,32 @@ export function CustomerWebsiteDemo({
         </div>
       </section>
 
-      {/* How Mayora Solutions Builds Consumer E-Commerce Websites */}
+      {/* How Mayora Solutions Builds Websites */}
       <section className="border-t border-black/[0.06] bg-[#FFF8F6]">
-        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 sm:py-14">
+          <div className="flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="text-[12px] font-extrabold uppercase tracking-wider text-[#FF4D2D]">
-                Mayora Solutions • Customer Website Development
+              <p className="text-[11.5px] font-extrabold uppercase tracking-wider text-[#FF4D2D] sm:text-[12px]">
+                Mayora Solutions • Website Development
               </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
-                Designed to engage shoppers and drive instant buyer action.
+              <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-[#111827] sm:mt-2 sm:text-3xl">
+                Designed to engage visitors and drive instant action.
               </h2>
-              <p className="mt-2 text-[15.5px] font-medium leading-relaxed text-[#4B5563]">
-                Customer-facing stores succeed when browsing feels lively and purchasing takes zero effort. We pair vibrant visual storytelling with fast modular storefront components.
+              <p className="mt-2 hidden text-[15.5px] font-medium leading-relaxed text-[#4B5563] sm:block">
+                Great websites succeed when browsing feels lively and taking action takes zero effort. We pair vibrant visual storytelling with fast modular web components.
               </p>
             </div>
 
             <Link
               href="/contact?service=website"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#111827] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-sm transition-transform hover:scale-[1.02]"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#111827] px-6 py-3 text-[13.5px] font-bold text-white shadow-sm transition-transform hover:scale-[1.02] sm:px-7 sm:py-3.5 sm:text-[14.5px]"
             >
-              Build a Customer Store
+              Build Your Website
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-6 hidden sm:block">
             <div className="inline-flex gap-1 rounded-full border border-black/[0.08] bg-white p-1">
               <button
                 type="button"
@@ -628,21 +633,21 @@ export function CustomerWebsiteDemo({
         </div>
       </section>
 
-      {/* Standalone Storefront Footer */}
-      <footer className="border-t border-black/[0.06] bg-white px-5 py-8 sm:px-8">
+      {/* Standalone Website Showcase Footer */}
+      <footer className="border-t border-black/[0.06] bg-white px-5 py-5 sm:px-8 sm:py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 text-[13px] text-[#6B7280] sm:flex-row sm:items-center">
           <p className="font-extrabold text-[#111827]">
-            {CUSTOMER_CONTENT.brand}. • E-Commerce Showcase by Mayora Solutions
+            {CUSTOMER_CONTENT.brand}. • Website Showcase by Mayora Solutions
           </p>
-          <div className="flex flex-wrap items-center gap-5 font-semibold">
-            <Link href="/services" className="hover:text-[#111827]">
+          <div className="hidden flex-wrap items-center gap-5 font-semibold sm:flex">
+            <Link href="/#services" className="hover:text-[#111827]">
               All Mayora Services
             </Link>
-            <Link href="/approach" className="hover:text-[#111827]">
-              Engineering Approach
+            <Link href="/#why-us" className="hover:text-[#111827]">
+              Why Choose Us
             </Link>
             <Link href="/contact?service=website" className="font-bold text-[#FF4D2D]">
-              Launch Your Store
+              Launch Your Website
             </Link>
           </div>
         </div>

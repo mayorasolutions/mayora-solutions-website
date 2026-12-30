@@ -37,38 +37,38 @@ export const SERVICES: ServiceItem[] = [
     slug: "website",
     title: "Website Development",
     shortTitle: "Websites",
-    tagline: "Fast business websites built to convert visitors into clients.",
+    tagline: "Fast business websites built to turn visitors into clients.",
     summary:
-      "Corporate websites, landing pages, and web portals structured around clear content delivery and mobile speed.",
-    headline: "Websites engineered so clients understand your offer in seconds.",
+      "Company websites, landing pages, and client portals built for clear reading and fast mobile loading.",
+    headline: "Websites designed so clients understand your offer in seconds.",
     description:
-      "We split every web project into focused UI, content, and routing modules—eliminating bloated templates so your site loads instantly, reads clearly, and guides visitors to reach out.",
-    scopeBadge: "Modular Architecture",
+      "We organize every page, menu, and contact form into clean, separate parts—skipping bulky templates so your site loads quickly, reads clearly, and guides visitors to contact you.",
+    scopeBadge: "Clean Structure",
     idealFor: "Growing businesses, service firms, local brands, and product launches",
     deliverables: [
-      "Responsive mobile-first pages with clean Apple-inspired curves",
-      "Modular codebase organized clearly by folder, file, and function",
-      "Pre-qualified inquiry & lead capture flows with instant validation",
-      "Static-first rendering for fast loading and clean SEO structure",
+      "Mobile-friendly pages that look great on phones, tablets, and desktops",
+      "Cleanly organized site files that are easy to update later",
+      "Simple inquiry and contact forms that check entries right away",
+      "Fast-loading pages built to show up clearly in search results",
     ],
     process: [
       {
         step: "01",
-        title: "Map Core Content & Modules",
+        title: "Plan Pages & Content",
         detail:
-          "Define the exact pages, business message, and conversion path before writing a line of code.",
+          "Agree on the exact pages, business message, and visitor path before building begins.",
       },
       {
         step: "02",
-        title: "Build Module by Module",
+        title: "Build Section by Section",
         detail:
-          "Develop layout, navigation, data, and interactive forms as independent, easy-to-read modules.",
+          "Create the layout, navigation, content, and contact forms in neat, separate pieces.",
       },
       {
         step: "03",
-        title: "Validate & Launch Cleanly",
+        title: "Test & Launch Smoothly",
         detail:
-          "Verify mobile responsiveness, type safety, and edge speed before full source handover.",
+          "Check mobile display, page speed, and every button before handing everything over.",
       },
     ],
     relatedApproachSlug: "modular-architecture",
@@ -82,33 +82,33 @@ export const SERVICES: ServiceItem[] = [
       "Focused mobile applications for customer bookings, service workflows, and reliable day-to-day operations.",
     headline: "Practical Android apps without unnecessary complexity.",
     description:
-      "Each screen, state handler, and API connector is isolated into its own clean module. The result is a responsive Android app that is effortless to operate and maintain as your business grows.",
-    scopeBadge: "Focused Modules",
+      "Each screen, data store, and business rule is kept in its own neat part. The result is a smooth Android app that is easy to use and simple to update as your business grows.",
+    scopeBadge: "Focused Parts",
     idealFor: "Service providers, retail storefronts, field teams, and clinics",
     deliverables: [
-      "Intuitive Android interface tuned for one-handed speed",
-      "Isolated data, caching, and API modules for offline resilience",
-      "Signed APK / AAB release builds prepared for Google Play",
-      "Clean, documented source code ready for future expansion",
+      "Easy-to-use Android screens designed for quick one-handed use",
+      "Separate data and saving steps so the app still works when offline",
+      "Ready-to-publish Android app files prepared for Google Play",
+      "Clean, clearly written project files ready for future updates",
     ],
     process: [
       {
         step: "01",
-        title: "Isolate Core Workflows",
+        title: "Plan Everyday Screens",
         detail:
-          "Break the app into clear user screens and single-purpose business logic modules.",
+          "Map out the main user screens and keep each business task simple and separate.",
       },
       {
         step: "02",
-        title: "Build Runnable Early Builds",
+        title: "Share Early Test Versions",
         detail:
-          "Deliver testable APK builds early so you experience real flows on an actual Android device.",
+          "Send working test versions early so you can try real screens on an Android phone.",
       },
       {
         step: "03",
-        title: "Verify & Package for Release",
+        title: "Test & Prepare for Release",
         detail:
-          "Test across common screen sizes and prepare clean release artifacts for deployment.",
+          "Check across popular phone sizes and package everything cleanly for launch.",
       },
     ],
     relatedApproachSlug: "readable-standards",
@@ -119,36 +119,36 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Automation",
     tagline: "Eliminate repetitive manual tasks across your daily tools.",
     summary:
-      "Smart scripts, lead routing, automated alerts, and spreadsheet-to-API bridges that save hours every week.",
-    headline: "Automate routine operations so your team focuses on real work.",
+      "Smart helpers, inquiry routing, automatic alerts, and spreadsheet connections that save hours every week.",
+    headline: "Automate routine tasks so your team focuses on real work.",
     description:
-      "From instant inquiry notifications and scheduled reports to connecting forms, sheets, and webhooks, we build lightweight automation modules that run quietly and reliably.",
+      "From instant inquiry alerts and daily summaries to connecting forms and spreadsheets, we build lightweight helpers that run quietly and reliably.",
     scopeBadge: "Process Efficiency",
     idealFor: "Teams wasting time on manual copy-paste, follow-ups, and reporting",
     deliverables: [
-      "Automated lead capture routing to email, sheets, or WhatsApp",
-      "Scheduled data syncs, summaries, and webhook integrations",
-      "Clear error handling with simple configuration files",
-      "Modular scripts with zero heavy enterprise licensing",
+      "Automatic lead routing straight to email, spreadsheets, or WhatsApp",
+      "Scheduled daily summaries, alerts, and smooth spreadsheet updates",
+      "Clear error alerts with simple settings you can easily adjust",
+      "Lightweight, reliable helpers with no costly monthly software fees",
     ],
     process: [
       {
         step: "01",
-        title: "Spot Repetitive Bottlenecks",
+        title: "Spot Repetitive Tasks",
         detail:
-          "Identify manual handoffs and recurring tasks slowing your daily workflow.",
+          "Find manual copy-paste work and recurring handoffs slowing down your team.",
       },
       {
         step: "02",
-        title: "Build Clean Automation Hooks",
+        title: "Connect Your Daily Tools",
         detail:
-          "Connect APIs, triggers, and notifications in isolated, testable modules.",
+          "Link your forms, spreadsheets, and notifications in clear, reliable steps.",
       },
       {
         step: "03",
-        title: "Monitor & Hand Over",
+        title: "Test & Hand Over",
         detail:
-          "Verify reliability across edge cases and provide simple controls to pause or adjust.",
+          "Check real-world reliability and leave you with simple controls to pause or adjust.",
       },
     ],
     relatedApproachSlug: "problem-first-process",
@@ -157,38 +157,38 @@ export const SERVICES: ServiceItem[] = [
     slug: "hosting",
     title: "Hosting & Deployment",
     shortTitle: "Hosting",
-    tagline: "Zero-downtime edge hosting, SSL security, and clean releases.",
+    tagline: "Reliable website hosting, security locks, and smooth updates.",
     summary:
-      "Managed cloud setup, custom domains, HTTPS certificates, global CDN caching, and automated Git deployments.",
-    headline: "Reliable infrastructure you never have to worry about.",
+      "Managed online hosting, custom web addresses, security certificates, fast global delivery, and smooth site updates.",
+    headline: "Reliable hosting you never have to worry about.",
     description:
-      "We separate DNS, edge caching, SSL automation, and deployment pipelines into clear, repeatable configurations so updates go live smoothly without downtime or manual uploads.",
+      "We organize your web address settings, fast page delivery, security certificates, and publishing steps cleanly so updates go live without downtime or manual uploads.",
     scopeBadge: "Managed & Documented",
     idealFor: "Companies upgrading from slow shared hosting or launching new domains",
     deliverables: [
-      "Custom domain DNS configuration with automatic HTTPS / SSL",
-      "Global CDN edge caching and asset compression",
-      "Automated Git-to-production deployment workflow",
-      "Clear access credentials and backup recovery documentation",
+      "Custom web address setup with automatic security protection (HTTPS)",
+      "Fast worldwide page delivery so visitors load your site quickly anywhere",
+      "Smooth, automatic publishing whenever your website is updated",
+      "Clear account access details and simple backup recovery steps",
     ],
     process: [
       {
         step: "01",
-        title: "Audit Domain & Traffic Needs",
+        title: "Review Address & Hosting",
         detail:
-          "Review existing DNS records, SSL setup, and performance bottlenecks without touching live traffic.",
+          "Check your current web address, security setup, and speed without interrupting your live site.",
       },
       {
         step: "02",
-        title: "Configure Edge & CI Pipeline",
+        title: "Set Up Fast Hosting",
         detail:
-          "Provision automated builds, preview URLs, and clean environment separation.",
+          "Prepare automatic publishing, private preview links, and clean live settings.",
       },
       {
         step: "03",
-        title: "Cutover & Handover",
+        title: "Switch Over & Verify",
         detail:
-          "Switch DNS smoothly and verify SSL, uptime checks, and owner permissions.",
+          "Connect your web address smoothly and confirm security, uptime, and full owner access.",
       },
     ],
     relatedApproachSlug: "problem-first-process",
@@ -197,38 +197,38 @@ export const SERVICES: ServiceItem[] = [
     slug: "seo",
     title: "SEO Optimization",
     shortTitle: "SEO",
-    tagline: "Technical search readiness built cleanly into the architecture.",
+    tagline: "Clear search readiness built right into your website.",
     summary:
-      "Core Web Vitals tuning, semantic HTML, structured JSON-LD schema, XML sitemaps, and search-focused page clarity.",
-    headline: "Search visibility engineered from the code up.",
+      "Page speed tuning, clear page headings, structured business details for Google, site maps, and search-friendly wording.",
+    headline: "Search visibility built from the ground up.",
     description:
-      "Search engines favor fast, clearly structured websites. We refine semantic headings, page speed, metadata modules, and schema markup so buyers find your business organically.",
-    scopeBadge: "Technical & Structural",
+      "Search engines reward fast, clearly organized websites. We improve your page headings, loading speed, page summaries, and business info tags so customers find you naturally.",
+    scopeBadge: "Search Ready",
     idealFor: "Businesses invisible on Google or losing leads to slow pages",
     deliverables: [
-      "Core Web Vitals speed and render optimization",
-      "Structured JSON-LD Organization, Service & FAQ schema",
-      "Clean XML sitemap, robots directives, and canonical links",
-      "Semantic heading hierarchy aligned to customer search intent",
+      "Faster page loading and smoother visual display on phones and desktops",
+      "Clear business, service, and FAQ details formatted for Google search",
+      "Clean site maps and search engine instructions so every right page gets listed",
+      "Clear page titles and headings matched to what customers actually search for",
     ],
     process: [
       {
         step: "01",
-        title: "Technical Crawl Audit",
+        title: "Check Search Health",
         detail:
-          "Pinpoint render delays, missing metadata, broken headings, and indexing blockers.",
+          "Find slow-loading pages, missing page titles, messy headings, and anything blocking Google.",
       },
       {
         step: "02",
-        title: "Fix Structure & Speed",
+        title: "Improve Speed & Structure",
         detail:
-          "Implement clean semantic markup, optimized assets, and structured schema modules.",
+          "Clean up page headings, shrink heavy images, and add clear business details for search engines.",
       },
       {
         step: "03",
-        title: "Verify Index Readiness",
+        title: "Confirm Search Readiness",
         detail:
-          "Submit clean sitemaps and validate Lighthouse and crawl health metrics.",
+          "Submit updated site maps and double-check overall speed and search health.",
       },
     ],
     relatedApproachSlug: "ownership-reliability",
@@ -239,36 +239,36 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Maintenance",
     tagline: "Keep existing websites fast, modern, and trouble-free.",
     summary:
-      "Low-to-moderate fixes, outdated UI cleanups, speed improvements, and steady updates for active business sites.",
+      "Low-to-moderate fixes, outdated design cleanups, speed improvements, and steady updates for active business sites.",
     headline: "Modernize what you already have without rebuilding from scratch.",
     description:
-      "Already have a website or tool that feels sluggish or dated? We step in to clean up layouts, fix broken flows, tighten mobile responsiveness, and keep your digital presence sharp.",
+      "Already have a website or tool that feels slow or outdated? We step in to clean up layouts, fix broken buttons or forms, improve mobile display, and keep your online presence sharp.",
     scopeBadge: "Care & Modernization",
-    idealFor: "Businesses needing reliable fixes, UI polish, or regular content updates",
+    idealFor: "Businesses needing reliable fixes, design polish, or regular content updates",
     deliverables: [
-      "Layout & mobile responsiveness cleanup for older sites",
-      "Bug fixes, broken form repair, and dependency updates",
-      "Image/script trimming for snappier page load speeds",
-      "Clear monthly or on-demand support without bloat",
+      "Cleaner layouts and better mobile display for older websites",
+      "Bug fixes, broken form repairs, and routine software updates",
+      "Image and page cleanup for noticeably faster loading speeds",
+      "Simple monthly or on-demand support without unnecessary extras",
     ],
     process: [
       {
         step: "01",
-        title: "Inspect Current Setup",
+        title: "Review Current Site",
         detail:
-          "Review your live pages, error logs, and layout issues to prioritize quick wins.",
+          "Check your live pages, broken links, and layout issues to spot the quickest improvements.",
       },
       {
         step: "02",
-        title: "Clean & Modernize",
+        title: "Fix & Refresh",
         detail:
-          "Apply focused fixes, UI refinements, and speed upgrades without disrupting live users.",
+          "Apply targeted repairs, cleaner visuals, and speed upgrades without interrupting visitors.",
       },
       {
         step: "03",
-        title: "Document & Maintain",
+        title: "Keep Everything Healthy",
         detail:
-          "Keep everything tested, backed up, and straightforward for future updates.",
+          "Leave your site tested, backed up, and easy to update going forward.",
       },
     ],
     relatedApproachSlug: "readable-standards",

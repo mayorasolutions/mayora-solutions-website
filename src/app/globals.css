@@ -22,15 +22,9 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 3.5rem;
+  scroll-padding-top: 3.6rem;
   background-color: var(--background);
   color: var(--foreground);
-}
-
-@media (min-width: 768px) {
-  html.home-snap-mode {
-    scroll-snap-type: y mandatory;
-  }
 }
 
 body {
@@ -48,9 +42,9 @@ body {
 }
 
 .apple-glass {
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
 }
 
 .apple-card {

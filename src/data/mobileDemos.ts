@@ -25,14 +25,14 @@ export interface MobileAlertItem {
 
 export const MOBILE_APP_META = {
   appName: "Veloce Pocket",
-  subtitle: "Daily Service & Booking Companion",
-  greeting: "Good evening, Team",
+  subtitle: "Daily Booking & Team Companion",
+  greeting: "Good morning, Team",
 };
 
 export const INITIAL_MOBILE_TASKS: MobileTaskItem[] = [
   {
     id: "TSK-104",
-    title: "Site Setup & Router Check",
+    title: "Store Check-In",
     customer: "Apex Dental Studio",
     slot: "10:30 AM",
     location: "Sector 14",
@@ -40,15 +40,15 @@ export const INITIAL_MOBILE_TASKS: MobileTaskItem[] = [
   },
   {
     id: "TSK-105",
-    title: "Client Tablet POS Sync",
-    customer: "Kora Retail Hub",
+    title: "Client Visit",
+    customer: "Kora Retail Shop",
     slot: "01:15 PM",
     location: "Main Market",
     status: "Active",
   },
   {
     id: "TSK-106",
-    title: "Hardware Warranty Pickup",
+    title: "Supply Drop-Off",
     customer: "Harbor Clinic",
     slot: "04:00 PM",
     location: "West Avenue",
@@ -59,15 +59,15 @@ export const INITIAL_MOBILE_TASKS: MobileTaskItem[] = [
 export const INITIAL_MOBILE_ALERTS: MobileAlertItem[] = [
   {
     id: "alt-1",
-    title: "New Booking Assigned",
-    detail: "Apex Dental Studio requested priority check-in.",
+    title: "New Booking Added",
+    detail: "Apex Dental Studio asked for an early check-in.",
     time: "2m ago",
     unread: true,
   },
   {
     id: "alt-2",
-    title: "Offline Queue Synced",
-    detail: "3 completed records uploaded automatically.",
+    title: "Offline Ready & Auto-Save",
+    detail: "3 completed visits saved safely and updated automatically.",
     time: "18m ago",
     unread: false,
   },

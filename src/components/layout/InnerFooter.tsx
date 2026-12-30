@@ -52,7 +52,7 @@ export function InnerFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/services" className="hover:text-[#0A0A0A]">
+              <Link href="/#services" className="hover:text-[#0A0A0A]">
                 Hosting, SEO & Support
               </Link>
             </li>

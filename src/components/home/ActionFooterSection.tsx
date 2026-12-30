@@ -12,11 +12,11 @@ export function ActionFooterSection() {
   return (
     <section
       id="contact"
-      className="flex min-h-[calc(100dvh-3.5rem)] snap-start snap-always flex-col justify-between border-t border-black/[0.08] bg-[#F5F5F7] px-5 pb-8 pt-10 sm:px-8 sm:pt-12"
+      className="flex min-h-[calc(100dvh-3.55rem)] scroll-mt-14 flex-col justify-between border-t border-black/[0.08] bg-[#F5F5F7] px-5 py-6 sm:px-8 sm:py-8"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-5 sm:gap-6">
         <div className="my-auto">
-          <div className="rounded-[30px] border border-black/[0.08] bg-white p-7 shadow-[0_6px_28px_rgba(10,10,10,0.04)] sm:p-11">
+          <div className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-[0_6px_28px_rgba(10,10,10,0.04)] sm:p-9">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <span className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-[#F5F5F7] px-3.5 py-1 text-[12px] font-extrabold text-[#0A0A0A]">
@@ -50,7 +50,7 @@ export function ActionFooterSection() {
           </div>
         </div>
 
-        <footer className="grid grid-cols-2 gap-6 border-t border-black/[0.08] pt-6 text-[13.5px] sm:grid-cols-4">
+        <footer className="grid grid-cols-2 gap-5 border-t border-black/[0.08] pt-5 text-[13.5px] sm:grid-cols-4">
           <div className="col-span-2 sm:col-span-1">
             <div className="flex items-center gap-2.5">
               <Image
@@ -93,7 +93,7 @@ export function ActionFooterSection() {
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-[#0A0A0A]">
+                <Link href="/#services" className="hover:text-[#0A0A0A]">
                   Hosting, SEO & Support
                 </Link>
               </li>

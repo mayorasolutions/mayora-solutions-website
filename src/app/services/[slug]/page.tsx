@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { SERVICES, getServiceBySlug } from "@/data/services";
-import { getApproachBySlug } from "@/data/approach";
 import { InnerFooter } from "@/components/layout/InnerFooter";
 
 const WebsiteShowcase = dynamic(() =>
@@ -72,40 +71,23 @@ export default async function ServiceDetailPage({
     return <WebsiteShowcase service={service} />;
   }
 
-  const relatedApproach = getApproachBySlug(service.relatedApproachSlug);
-
   return (
     <div className="flex min-h-[calc(100vh-3.5rem)] flex-col">
       <div className="flex-1">
         {service.slug === "android" && (
-          <MobileAppShowcase
-            service={service}
-            relatedApproach={relatedApproach}
-          />
+          <MobileAppShowcase service={service} />
         )}
         {service.slug === "automation" && (
-          <AutomationCanvasExperience
-            service={service}
-            relatedApproach={relatedApproach}
-          />
+          <AutomationCanvasExperience service={service} />
         )}
         {service.slug === "hosting" && (
-          <HostingConsoleExperience
-            service={service}
-            relatedApproach={relatedApproach}
-          />
+          <HostingConsoleExperience service={service} />
         )}
         {service.slug === "seo" && (
-          <SeoWorkbenchExperience
-            service={service}
-            relatedApproach={relatedApproach}
-          />
+          <SeoWorkbenchExperience service={service} />
         )}
         {service.slug === "maintenance" && (
-          <MaintenanceRefreshExperience
-            service={service}
-            relatedApproach={relatedApproach}
-          />
+          <MaintenanceRefreshExperience service={service} />
         )}
       </div>
       <InnerFooter />

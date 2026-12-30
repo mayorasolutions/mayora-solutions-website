@@ -14,9 +14,9 @@ export function WhyChooseUsSection() {
   return (
     <section
       id="why-us"
-      className="flex min-h-[calc(100dvh-3.5rem)] snap-start snap-always items-center border-t border-black/[0.08] bg-white px-5 py-7 sm:px-8"
+      className="flex min-h-[calc(100dvh-3.55rem)] scroll-mt-14 items-center border-t border-black/[0.08] bg-white px-5 py-5 sm:px-8 sm:py-6"
     >
-      <div className="mx-auto w-full max-w-6xl space-y-6">
+      <div className="mx-auto w-full max-w-6xl space-y-4 sm:space-y-5">
         {/* Division 1: Why Choose Us */}
         <div>
           <p className="inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#0A0A0A]">

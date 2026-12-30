@@ -19,7 +19,6 @@ import {
   WifiOff,
 } from "lucide-react";
 import type { ServiceItem } from "@/data/services";
-import type { ApproachPillar } from "@/data/approach";
 import {
   INITIAL_MOBILE_ALERTS,
   INITIAL_MOBILE_TASKS,
@@ -28,25 +27,19 @@ import {
   type MobileTaskItem,
 } from "@/data/mobileDemos";
 import { ApplePhoneFrame } from "@/components/services/ApplePhoneFrame";
-import { ServiceInfoTabs } from "@/components/services/ServiceInfoTabs";
 
 type MobileTab = "home" | "tasks" | "alerts";
 
 interface MobileAppShowcaseProps {
   service: ServiceItem;
-  relatedApproach?: ApproachPillar;
 }
 
 /**
  * MobileAppShowcase
- * Direct-landing single-screen experience for /services/android.
- * Displays Mayora's fast-paced tabbed info on the left alongside an
- * interactive Apple-curved mobile application visible immediately above the fold.
+ * Short, single-screen showcase for /services/android showing the live
+ * Apple-curved mobile app directly alongside a concise summary and CTA.
  */
-export function MobileAppShowcase({
-  service,
-  relatedApproach,
-}: MobileAppShowcaseProps) {
+export function MobileAppShowcase({ service }: MobileAppShowcaseProps) {
   const [activeTab, setActiveTab] = useState<MobileTab>("home");
   const [tasks, setTasks] = useState<MobileTaskItem[]>(INITIAL_MOBILE_TASKS);
   const [alerts, setAlerts] = useState<MobileAlertItem[]>(INITIAL_MOBILE_ALERTS);
@@ -77,8 +70,8 @@ export function MobileAppShowcase({
         const nextStatus = task.status === "Active" ? "Done" : "Active";
         notify(
           onlineMode
-            ? `${task.id} marked ${nextStatus} & synced`
-            : `${task.id} queued offline (${nextStatus})`
+            ? `${task.id} marked ${nextStatus}`
+            : `${task.id} saved offline (${nextStatus})`
         );
         return { ...task, status: nextStatus };
       })
@@ -90,8 +83,8 @@ export function MobileAppShowcase({
     const id = `TSK-${nextNum}`;
     const newTask: MobileTaskItem = {
       id,
-      title: "On-Site App Walkthrough",
-      customer: "New Business Client",
+      title: "Client App Demo",
+      customer: "New Customer",
       slot: "05:30 PM",
       location: "City Center",
       status: "Active",
@@ -103,7 +96,7 @@ export function MobileAppShowcase({
 
   const markAlertsRead = () => {
     setAlerts((prev) => prev.map((a) => ({ ...a, unread: false })));
-    notify("All mobile alerts marked as read");
+    notify("All alerts read");
   };
 
   return (
@@ -114,60 +107,42 @@ export function MobileAppShowcase({
           to { opacity: 1; transform: translateY(0); }
         }
       `}</style>
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
-        {/* Left Fast-Delivery Info & In-Place Tabs */}
-        <div className="lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3 py-1 text-[12.5px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#ECECF0]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Home
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center rounded-full bg-[#F5F5F7] px-3 py-1 text-[12.5px] font-bold text-[#66666B] transition-colors hover:text-[#0A0A0A]"
-            >
-              All Services
-            </Link>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1 text-[11.5px] font-extrabold text-[#0A0A0A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0A]" />
-              {service.scopeBadge}
-            </span>
-          </div>
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        {/* Compact Left Column */}
+        <div className="lg:col-span-5">
+          <Link
+            href="/#services"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3.5 py-1.5 text-[12.5px] font-bold text-[#0A0A0A] hover:bg-[#ECECF0]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Services
+          </Link>
 
-          <h1 className="mt-4 text-3xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl">
             {service.title}
           </h1>
-          <p className="mt-2 text-[15.5px] font-medium text-[#66666B]">
+          <p className="mt-2.5 text-[15.5px] font-medium leading-relaxed text-[#66666B]">
             {service.summary}
           </p>
 
-          <ServiceInfoTabs
-            service={service}
-            relatedApproach={relatedApproach}
-            layoutGroupId="android-info-tab"
-          />
+          <div className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0A0A0A]">
+            <MousePointerClick className="h-4 w-4" />
+            <span>Tap inside the phone screen to try it live</span>
+          </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-5">
             <Link
               href="/contact?service=android"
               className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-3 text-[14px] font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1D1D1F]"
             >
-              Start Android Project
+              Get Android App
               <ArrowRight className="h-4 w-4" />
             </Link>
-
-            <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0A0A0A]">
-              <MousePointerClick className="h-3.5 w-3.5" />
-              Tap inside the phone to test live
-            </span>
           </div>
         </div>
 
-        {/* Right Apple-Curved Mobile Device Frame (Visible Immediately Above the Fold) */}
-        <div className="relative lg:col-span-6">
+        {/* Right Apple-Curved Mobile Device Frame */}
+        <div className="relative lg:col-span-7">
           <ApplePhoneFrame
             bottomBar={
               <div className="grid grid-cols-3 gap-1">
@@ -188,7 +163,7 @@ export function MobileAppShowcase({
                         setActiveTab(tab.key);
                         notify(`Opened ${tab.label} tab`);
                       }}
-                      className={`relative flex flex-col items-center gap-0.5 rounded-2xl py-1 text-[10px] font-bold transition-all duration-150 ${
+                      className={`flex flex-col items-center gap-0.5 rounded-2xl py-1 text-[10px] font-bold transition-colors duration-150 ${
                         active
                           ? "bg-[#F5F5F7] text-[#0A0A0A]"
                           : "text-[#66666B] hover:text-[#0A0A0A]"
@@ -197,7 +172,7 @@ export function MobileAppShowcase({
                       <div className="relative">
                         <Icon className="h-4 w-4" />
                         {tab.key === "alerts" && unreadAlerts > 0 && (
-                          <span className="absolute -right-1.5 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#0A0A0A] text-[8px] font-extrabold text-white">
+                          <span className="absolute -right-1.5 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#FF3B30] text-[8px] font-extrabold text-white">
                             {unreadAlerts}
                           </span>
                         )}
@@ -230,8 +205,8 @@ export function MobileAppShowcase({
                       setOnlineMode((prev) => !prev);
                       notify(
                         onlineMode
-                          ? "Switched to Offline Queue Mode"
-                          : "Back Online — Auto-Sync Active"
+                          ? "Saved Offline Mode"
+                          : "Online & Synced"
                       );
                     }}
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-bold transition-colors ${
@@ -245,7 +220,7 @@ export function MobileAppShowcase({
                     ) : (
                       <WifiOff className="h-3 w-3" />
                     )}
-                    <span>{onlineMode ? "Synced" : "Offline"}</span>
+                    <span>{onlineMode ? "Synced" : "Saved Offline"}</span>
                   </button>
                 </div>
 
@@ -278,7 +253,7 @@ export function MobileAppShowcase({
                       Quick Add Booking
                     </p>
                     <p className="text-[10.5px] text-white/70">
-                      Creates a live entry in Tasks
+                      Adds a live entry to Tasks
                     </p>
                   </div>
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
@@ -320,7 +295,7 @@ export function MobileAppShowcase({
                             className="absolute -right-1 -top-1 flex h-2.5 w-2.5"
                             aria-hidden="true"
                           >
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0A0A0A] opacity-60" />
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-black/50 opacity-75" />
                             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0A0A0A]" />
                           </span>
                         )}
@@ -371,7 +346,7 @@ export function MobileAppShowcase({
                             {task.id} • {task.slot}
                           </p>
                           <p
-                            className={`truncate text-[13.5px] font-extrabold ${
+                            className={`text-[13.5px] font-extrabold leading-snug ${
                               isDone
                                 ? "text-[#66666B] line-through"
                                 : "text-[#0A0A0A]"
@@ -379,7 +354,7 @@ export function MobileAppShowcase({
                           >
                             {task.title}
                           </p>
-                          <p className="truncate text-[11px] font-semibold text-[#66666B]">
+                          <p className="text-[11px] font-semibold text-[#66666B]">
                             {task.customer}
                           </p>
                         </div>
@@ -388,7 +363,7 @@ export function MobileAppShowcase({
                           className={`flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-full ${
                             isDone
                               ? "bg-[#EAF8EE] text-[#15803D]"
-                              : "bg-[#F5F5F7] text-[#0A0A0A]"
+                              : "bg-[#F5F5F7] text-[#66666B]"
                           }`}
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
@@ -407,13 +382,13 @@ export function MobileAppShowcase({
               >
                 <div className="flex items-center justify-between">
                   <h3 className="text-[17px] font-extrabold text-[#0A0A0A]">
-                    Alerts & Sync
+                    Alerts & Auto-Save
                   </h3>
                   {unreadAlerts > 0 && (
                     <button
                       type="button"
                       onClick={markAlertsRead}
-                      className="text-[11px] font-bold text-[#0A0A0A] underline underline-offset-2"
+                      className="text-[11px] font-bold text-[#0A0A0A] underline"
                     >
                       Mark all read
                     </button>
@@ -462,7 +437,7 @@ export function MobileAppShowcase({
                           );
                         }}
                         className={`flex h-5.5 w-10 items-center rounded-full p-0.5 transition-colors ${
-                          pushEnabled ? "bg-[#0A0A0A]" : "bg-black/15"
+                          pushEnabled ? "bg-[#34C759]" : "bg-black/15"
                         }`}
                       >
                         <span
@@ -476,21 +451,21 @@ export function MobileAppShowcase({
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#0A0A0A]">
                         <RefreshCw className="h-3 w-3 text-[#0A0A0A]" />
-                        Background Sync
+                        Auto-Save
                       </span>
                       <button
                         type="button"
-                        aria-label="Toggle Background Sync"
+                        aria-label="Toggle Auto-Save"
                         onClick={() => {
                           setAutoSyncEnabled((p) => !p);
                           notify(
                             autoSyncEnabled
-                              ? "Background Sync paused"
-                              : "Background Sync enabled"
+                              ? "Auto-Save paused"
+                              : "Auto-Save enabled"
                           );
                         }}
                         className={`flex h-5.5 w-10 items-center rounded-full p-0.5 transition-colors ${
-                          autoSyncEnabled ? "bg-[#0A0A0A]" : "bg-black/15"
+                          autoSyncEnabled ? "bg-[#34C759]" : "bg-black/15"
                         }`}
                       >
                         <span
@@ -510,9 +485,9 @@ export function MobileAppShowcase({
             <div
               role="status"
               aria-live="polite"
-              className="pointer-events-none absolute -bottom-3 left-1/2 flex -translate-x-1/2 animate-[appleTabIn_0.18s_ease-out] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0A0A0A] px-3.5 py-1.5 text-[12px] font-bold text-white shadow-lg"
+              className="pointer-events-none absolute -bottom-3 left-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 animate-[appleTabIn_0.16s_ease-out] items-center justify-center gap-1.5 rounded-full bg-[#0A0A0A] px-3.5 py-1.5 text-center text-[12px] font-bold text-white shadow-lg"
             >
-              <Sparkles className="h-3 w-3 text-white" />
+              <Sparkles className="h-3 w-3 shrink-0 text-white" />
               <span>{toast}</span>
             </div>
           )}

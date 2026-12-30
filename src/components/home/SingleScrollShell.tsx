@@ -9,22 +9,31 @@ const SECTION_META = [
   { id: "contact", label: "Contact" },
 ];
 
-const NAVBAR_OFFSET = 56;
+const FALLBACK_NAVBAR_HEIGHT = 57;
 const WHEEL_LOCK_MS = 520;
+
+function getNavbarHeight(): number {
+  const header = document.querySelector("header");
+  return header ? header.getBoundingClientRect().height : FALLBACK_NAVBAR_HEIGHT;
+}
+
+function getSectionTargetTop(el: HTMLElement, index: number): number {
+  if (index === 0) return 0;
+  const navHeight = getNavbarHeight();
+  const docTop = el.getBoundingClientRect().top + window.scrollY;
+  return Math.max(0, Math.round(docTop - navHeight));
+}
 
 /**
  * SingleScrollShell
- * Enables clean single-scroll section stepping on desktop viewports (>= 768px)
- * so one scroll input moves cleanly to the next or previous section, accompanied
- * by a minimal floating section indicator.
+ * Enables clean desktop single-scroll section stepping using true viewport
+ * coordinates below the sticky navbar, plus full hash sync (/ #services,
+ * / #why-us, / #contact) without cutting off bottom footer content.
  */
 export function SingleScrollShell({ children }: { children: ReactNode }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.add("home-snap-mode");
-
     let locked = false;
     let lockTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -34,27 +43,30 @@ export function SingleScrollShell({ children }: { children: ReactNode }) {
       );
 
     const getCurrentSectionIndex = (sections: HTMLElement[]): number => {
-      const scrollTop = window.scrollY + NAVBAR_OFFSET + 40;
+      const navHeight = getNavbarHeight();
+      const markerY = window.scrollY + navHeight + 60;
       let current = 0;
       for (let i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= scrollTop) {
+        const secDocTop =
+          sections[i].getBoundingClientRect().top + window.scrollY;
+        if (secDocTop <= markerY) {
           current = i;
         }
       }
       return current;
     };
 
-    const scrollToSection = (index: number) => {
+    const scrollToSection = (index: number, instant = false) => {
       const sections = getSections();
       const target = sections[index];
       if (!target) return;
       const prefersReduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
-      const top = Math.max(0, target.offsetTop - NAVBAR_OFFSET);
+      const top = getSectionTargetTop(target, index);
       window.scrollTo({
         top,
-        behavior: prefersReduced ? "auto" : "smooth",
+        behavior: instant || prefersReduced ? "auto" : "smooth",
       });
       setActiveIndex(index);
     };
@@ -64,25 +76,39 @@ export function SingleScrollShell({ children }: { children: ReactNode }) {
       setActiveIndex(getCurrentSectionIndex(sections));
     };
 
+    const syncToHash = () => {
+      const rawHash = window.location.hash.replace(/^#/, "");
+      if (!rawHash) {
+        handleScroll();
+        return;
+      }
+      const targetIdx = SECTION_META.findIndex((item) => item.id === rawHash);
+      const targetEl = document.getElementById(rawHash);
+      if (targetIdx === -1 || !targetEl) {
+        handleScroll();
+        return;
+      }
+      requestAnimationFrame(() => {
+        scrollToSection(targetIdx, true);
+      });
+    };
+
+    syncToHash();
+    window.addEventListener("hashchange", syncToHash);
+
     const handleWheel = (event: WheelEvent) => {
       if (window.innerWidth < 768) return;
-      if (Math.abs(event.deltaY) < 12) return;
+      if (Math.abs(event.deltaY) < 4) return;
 
       const sections = getSections();
       if (sections.length === 0) return;
 
       const currentIdx = getCurrentSectionIndex(sections);
       const currentEl = sections[currentIdx];
+      const rect = currentEl.getBoundingClientRect();
 
-      // Allow normal internal scrolling if a short viewport overflows a section slightly
-      const sectionBottom = currentEl.offsetTop + currentEl.offsetHeight;
-      const viewportBottom = window.scrollY + window.innerHeight;
-      const sectionTop = currentEl.offsetTop - NAVBAR_OFFSET;
-
-      if (event.deltaY > 0 && viewportBottom + 16 < sectionBottom) {
-        return;
-      }
-      if (event.deltaY < 0 && window.scrollY - 16 > sectionTop) {
+      // Let tall sections scroll down to their bottom before stepping to the next section
+      if (event.deltaY > 0 && rect.bottom > window.innerHeight + 10) {
         return;
       }
 
@@ -127,8 +153,8 @@ export function SingleScrollShell({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      root.classList.remove("home-snap-mode");
       if (lockTimer) clearTimeout(lockTimer);
+      window.removeEventListener("hashchange", syncToHash);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("keydown", handleKeyDown);
@@ -139,7 +165,7 @@ export function SingleScrollShell({ children }: { children: ReactNode }) {
     const el = document.getElementById(id);
     if (!el) return;
     window.scrollTo({
-      top: Math.max(0, el.offsetTop - NAVBAR_OFFSET),
+      top: getSectionTargetTop(el, index),
       behavior: "smooth",
     });
     setActiveIndex(index);
@@ -162,22 +188,22 @@ export function SingleScrollShell({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => jumpTo(sec.id, idx)}
               aria-label={`Jump to ${sec.label}`}
-              className="group flex items-center gap-2 rounded-full py-0.5 pl-2 pr-1 text-right focus:outline-none"
+              className="group flex items-center gap-2 focus:outline-none"
             >
               <span
-                className={`text-[11px] font-bold transition-all duration-200 ${
+                className={`rounded-full bg-[#0A0A0A] px-2.5 py-0.5 text-[11px] font-bold text-white transition-all duration-150 ${
                   active
-                    ? "opacity-100 text-[#0A0A0A]"
-                    : "opacity-0 text-[#66666B] group-hover:opacity-100"
+                    ? "opacity-100 translate-x-0"
+                    : "pointer-events-none translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                 }`}
               >
                 {sec.label}
               </span>
               <span
-                className={`block rounded-full transition-all duration-200 ${
+                className={`block rounded-full transition-all duration-150 ${
                   active
-                    ? "h-5 w-2 bg-[#0A0A0A] ring-2 ring-[#0066FF]/30"
-                    : "h-2 w-2 bg-black/20 group-hover:bg-black/50"
+                    ? "h-6 w-2 bg-[#0A0A0A]"
+                    : "h-2 w-2 bg-[#0A0A0A]/25 group-hover:bg-[#0A0A0A]/60"
                 }`}
               />
             </button>

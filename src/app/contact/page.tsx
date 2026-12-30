@@ -6,42 +6,38 @@ import { InquiryForm } from "@/components/contact/InquiryForm";
 import { InnerFooter } from "@/components/layout/InnerFooter";
 
 export const metadata: Metadata = {
-  title: "Start a Project",
+  title: "Contact",
   description:
-    "Have a query or business challenge? Share your goals with Mayora Solutions for Websites, Android Apps, Automation, Hosting, or SEO.",
+    "Choose a service and share your email with Mayora Solutions. We will reply shortly.",
 };
 
 export default function ContactPage() {
   return (
     <div className="flex min-h-[calc(100vh-3.5rem)] flex-col">
-      <div className="mx-auto w-full max-w-4xl flex-1 px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
+      <div className="mx-auto w-full max-w-xl flex-1 px-5 pb-16 pt-8 sm:px-8 sm:pt-12">
         <div>
           <Link
-            href="/"
+            href="/#contact"
             className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#F5F5F7] px-3.5 py-1.5 text-[13px] font-bold text-[#0A0A0A] transition-colors duration-150 hover:bg-[#ECECF0]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Home
+            Contact
           </Link>
 
-          <div className="mt-6">
-            <p className="inline-flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#0A0A0A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0A]" aria-hidden="true" />
-              <span>Start a Project</span>
-            </p>
-            <h1 className="mt-2 text-4xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] sm:text-5xl">
-              Have a query or challenge? We have the solution.
+          <div className="mt-5">
+            <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl">
+              Get in touch.
             </h1>
-            <p className="mt-3 max-w-2xl text-[17px] font-medium leading-relaxed text-[#66666B]">
-              Select the capabilities you need, describe your problem, and send us a clear brief in seconds.
+            <p className="mt-2 text-[15.5px] font-medium text-[#66666B]">
+              Choose a service and share your email. We will reply shortly.
             </p>
           </div>
         </div>
 
-        <div className="mt-9">
+        <div className="mt-6">
           <Suspense
             fallback={
-              <div className="h-96 animate-pulse rounded-[30px] border border-black/[0.06] bg-[#F5F5F7]" />
+              <div className="h-72 animate-pulse rounded-[26px] border border-black/[0.06] bg-[#F5F5F7]" />
             }
           >
             <InquiryForm />

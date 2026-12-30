@@ -5,15 +5,15 @@ import { FolderOpen, KeyRound, MousePointerClick, ShieldCheck } from "lucide-rea
 
 const CABINET_ITEMS = [
   {
-    folder: "/services",
+    folder: "/#services",
     title: "Service Pages",
     inside: "Plain-text descriptions, deliverables & interactive previews.",
     owner: "100% Client Owned",
   },
   {
     folder: "/contact",
-    title: "Inquiry & WhatsApp Flow",
-    inside: "Clean form validation + direct email and WhatsApp handoff.",
+    title: "Direct Email Flow",
+    inside: "Clean form validation + direct email delivery.",
     owner: "100% Client Owned",
   },
   {

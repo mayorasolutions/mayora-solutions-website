@@ -12,7 +12,7 @@ export function ServicesGatewaySection() {
   return (
     <section
       id="services"
-      className="flex min-h-[calc(100dvh-3.5rem)] snap-start snap-always items-center border-t border-black/[0.08] bg-[#F5F5F7]/75 px-5 py-8 sm:px-8 sm:py-10"
+      className="flex min-h-[calc(100dvh-3.55rem)] scroll-mt-14 items-center border-t border-black/[0.08] bg-[#F5F5F7]/75 px-5 py-6 sm:px-8 sm:py-8"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -25,13 +25,6 @@ export function ServicesGatewaySection() {
               Practical digital solutions built for business outcomes.
             </h2>
           </div>
-          <Link
-            href="/services"
-            className="group inline-flex items-center gap-1 text-[14px] font-bold text-[#0A0A0A] transition-colors duration-150 hover:text-[#66666B]"
-          >
-            View all capabilities
-            <ArrowUpRight className="h-4 w-4 text-[#0A0A0A] transition-transform duration-150 group-hover:translate-x-0.5" />
-          </Link>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">

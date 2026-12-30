@@ -52,16 +52,10 @@ export default async function ApproachDetailPage({
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2">
               <Link
-                href="/"
+                href="/#why-us"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3 py-1 text-[12.5px] font-bold text-[#0A0A0A] transition-colors duration-150 hover:bg-[#ECECF0]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                Home
-              </Link>
-              <Link
-                href="/#why-us"
-                className="inline-flex items-center rounded-full bg-[#F5F5F7] px-3 py-1 text-[12.5px] font-bold text-[#66666B] transition-colors duration-150 hover:text-[#0A0A0A]"
-              >
                 Why Choose Us
               </Link>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1 text-[11.5px] font-extrabold text-[#0A0A0A]">

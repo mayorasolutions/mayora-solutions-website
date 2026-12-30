@@ -15,8 +15,14 @@ export function HeroSection() {
   const scrollToServices = () => {
     const el = document.getElementById("services");
     if (!el) return;
+    const header = document.querySelector("header");
+    const navHeight = header ? header.getBoundingClientRect().height : 57;
+    const targetTop = Math.max(
+      0,
+      Math.round(el.getBoundingClientRect().top + window.scrollY - navHeight)
+    );
     window.scrollTo({
-      top: Math.max(0, el.offsetTop - 56),
+      top: targetTop,
       behavior: "smooth",
     });
   };
@@ -24,7 +30,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[calc(100dvh-3.5rem)] snap-start snap-always items-center justify-center overflow-hidden px-5 py-10 sm:px-8"
+      className="relative flex min-h-[calc(100dvh-3.55rem)] scroll-mt-14 items-center justify-center overflow-hidden px-5 py-6 sm:px-8 sm:py-8"
     >
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
         <Image
@@ -43,7 +49,7 @@ export function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-4 max-w-2xl text-[16.5px] font-medium leading-relaxed text-[#66666B] sm:text-[18px]">
-          Modular websites, Android apps, workflow automation, hosting, and SEO—crafted with simple, clean standards so your business moves faster.
+          Thoughtful digital systems designed to solve real problems and keep your work moving.
         </p>
 
         <div className="mt-7 flex items-center justify-center">
