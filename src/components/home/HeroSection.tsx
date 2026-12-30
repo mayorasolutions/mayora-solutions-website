@@ -39,7 +39,7 @@ export function HeroSection() {
         <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0A0A0A] sm:text-5xl lg:text-[56px]">
           Software that turns
           <br />
-          vision into value.
+          vision into VALUE.
         </h1>
 
         <p className="mx-auto mt-4 max-w-2xl text-[16.5px] font-medium leading-relaxed text-[#66666B] sm:text-[18px]">
